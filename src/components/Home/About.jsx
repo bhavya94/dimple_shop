@@ -27,11 +27,7 @@ export default function About() {
                         <p style={{ fontSize: '1.1rem', marginBottom: '2rem', opacity: 0.8 }}>
                             <strong>Dimple's Shop</strong> serves as a mission to make natural products accessible to the mass market at an affordable price. Dimple believes the world is now more aware—in the age of AI and the internet—and people genuinely want to be healthier. This shop serves that very purpose.
                         </p>
-                        <img
-                            src="https://images.unsplash.com/signature-1535049303-3453x?auto=format&fit=crop&q=80&w=200"
-                            alt="Signature"
-                            style={{ height: '40px', opacity: 0.6 }}
-                        />
+
                     </div>
 
                     <div style={{ position: 'relative' }}>

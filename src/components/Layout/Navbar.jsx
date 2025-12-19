@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Logo from './Logo';
 
-export default function Navbar() {
+export default function Navbar({ cartCount = 0, onOpenCart }) {
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
@@ -55,7 +55,7 @@ export default function Navbar() {
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
                     </button>
-                    <button aria-label="Cart" style={{ position: 'relative' }}>
+                    <button aria-label="Cart" onClick={onOpenCart} style={{ position: 'relative' }}>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -74,7 +74,7 @@ export default function Navbar() {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center'
-                        }}>0</span>
+                        }}>{cartCount}</span>
                     </button>
                 </div>
             </div>
