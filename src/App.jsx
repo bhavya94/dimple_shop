@@ -5,6 +5,8 @@ import ProductCard from './components/Shop/ProductCard';
 import MockCheckout from './components/Checkout/MockCheckout';
 import { products } from './data/products';
 
+import About from './components/Home/About';
+
 function App() {
   const [cart, setCart] = useState([]);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -21,14 +23,23 @@ function App() {
     ? products
     : products.filter(p => p.category === categoryFilter);
 
-  // Simple Overlay Modal
+  // Modal with wider width for Shopify style checkout
   const Modal = ({ children }) => (
     <div style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'rgba(0,0,0,0.5)', zIndex: 2000,
-      display: 'flex', justifyContent: 'center', alignItems: 'center'
+      display: 'flex', justifyContent: 'center', alignItems: 'center',
+      overflowY: 'auto'
     }}>
-      <div style={{ background: 'white', width: '90%', maxWidth: '500px', borderRadius: '8px', overflow: 'hidden' }}>
+      <div style={{
+        background: 'white',
+        width: '100%',
+        maxWidth: '1100px',
+        height: '90vh',
+        borderRadius: '8px',
+        overflow: 'auto',
+        position: 'relative'
+      }}>
         {children}
       </div>
     </div>
@@ -39,8 +50,9 @@ function App() {
       <Navbar cartCount={cart.length} onOpenCart={() => setIsCheckoutOpen(true)} />
 
       <Hero />
+      <About />
 
-      <main className="container" style={{ padding: '4rem 2rem' }}>
+      <main className="container" style={{ padding: '8rem 2rem 4rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
           <h2 style={{ fontSize: '2rem' }}>Curated Collection</h2>
 
